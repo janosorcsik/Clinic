@@ -1,0 +1,19 @@
+﻿html, body {
+    font-family: "Roboto","Helvetica","Arial",sans-serif;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 20px
+}
+.clinic-logo-image {
+    height: 30px;
+    width: 80px;
+}
+.center-item {
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.mdl-textfield__input {
+    font-family: "Roboto","Helvetica","Arial",sans-serif;
+}
