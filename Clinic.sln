@@ -3,13 +3,16 @@ Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio 15
 VisualStudioVersion = 15.0.28307.645
 MinimumVisualStudioVersion = 10.0.40219.1
-Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Clinic.Api", "Clinic.Api\Clinic.Api.csproj", "{EC5250D8-F4EC-49F4-A52F-6EDCC8F86C46}"
-EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Solution Items", "Solution Items", "{8DBB769B-D4DE-4886-B99D-2BAA9FFACBD2}"
 	ProjectSection(SolutionItems) = preProject
+		.editorconfig = .editorconfig
+		.gitattributes = .gitattributes
 		.gitignore = .gitignore
 		Clinic.ruleset = Clinic.ruleset
+		stylecop.json = stylecop.json
 	EndProjectSection
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Clinic.Api", "Clinic.Api\Clinic.Api.csproj", "{EC5250D8-F4EC-49F4-A52F-6EDCC8F86C46}"
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Clinic.DB", "Clinic.DB\Clinic.DB.csproj", "{F43993B8-BD69-46D0-B86B-D97DCD10BAF4}"
 EndProject
@@ -57,11 +60,5 @@ Global
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
 		SolutionGuid = {617EC4C7-7518-4906-A916-1C4BC8C78CB8}
-	EndGlobalSection
-	GlobalSection(TeamFoundationVersionControl) = preSolution
-		SccNumberOfProjects = 1
-		SccEnterpriseProvider = {4CA58AB2-18FA-4F8D-95D4-32DDF27D184C}
-		SccTeamFoundationServer = https://erdelyij.visualstudio.com/
-		SccLocalPath0 = .
 	EndGlobalSection
 EndGlobal
