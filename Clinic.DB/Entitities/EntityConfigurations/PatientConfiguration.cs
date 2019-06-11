@@ -4,15 +4,15 @@ using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
 namespace Clinic.DB.Entitities.EntityConfigurations
 {
-    public class PatientConfiguration : IEntityTypeConfiguration<Patient>
+  public class PatientConfiguration : IEntityTypeConfiguration<Patient>
+  {
+    public void Configure(EntityTypeBuilder<Patient> builder)
     {
-        public void Configure(EntityTypeBuilder<Patient> builder)
-        {
-            builder.ToTable("Patients");
-            builder.Property(p => p.Address).IsRequired().IsUnicode();
-            builder.Property(p => p.BirthDate).IsRequired();
-            builder.Property(p => p.IsActive).IsRequired();
-            builder.Property(p => p.TAJNumber).IsRequired().IsUnicode().HasMaxLength(Length.TAJNumber).IsFixedLength(true);
-        }
+      builder.ToTable("Patients");
+      builder.Property(p => p.Address).IsRequired().IsUnicode();
+      builder.Property(p => p.BirthDate).IsRequired();
+      builder.Property(p => p.IsActive).IsRequired();
+      builder.Property(p => p.TAJNumber).IsRequired().IsUnicode().HasMaxLength(Length.TAJNumber).IsFixedLength(true);
     }
+  }
 }

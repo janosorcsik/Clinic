@@ -1,7 +1,7 @@
 namespace Clinic.Api.Services
 {
-    public interface IUserService
-    {
-        string Authenticate(string email, string password);
-    }
+  public interface IUserService
+  {
+    string Authenticate(string email, string password);
+  }
 }

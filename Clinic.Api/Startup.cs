@@ -14,62 +14,61 @@ using Microsoft.Extensions.DependencyInjection;
 
 namespace Clinic.Api
 {
-    public class Startup
+  public class Startup
+  {
+    public IConfiguration Configuration { get; }
+
+    public Startup(IHostingEnvironment env)
     {
-        public IConfiguration Configuration { get; }
+      var builder = new ConfigurationBuilder()
+          .SetBasePath(env.ContentRootPath)
+          .AddJsonFile("appsettings.json", optional: false, reloadOnChange: true)
+          .AddJsonFile($"appsettings.{env.EnvironmentName}.json", optional: true)
+          .AddEnvironmentVariables();
 
-        public Startup(IHostingEnvironment env)
-        {
-            var builder = new ConfigurationBuilder()
-                .SetBasePath(env.ContentRootPath)
-                .AddJsonFile("appsettings.json", optional: false, reloadOnChange: true)
-                .AddJsonFile($"appsettings.{env.EnvironmentName}.json", optional: true)
-                .AddEnvironmentVariables();
-
-            Configuration = builder.Build();
-        }
-
-        public static void Configure(IApplicationBuilder app, IHostingEnvironment env)
-        {
-            if (env.IsDevelopment())
-            {
-                app.UseDeveloperExceptionPage();
-            }
-            else
-            {
-                app.UseHsts();
-            }
-
-            app.UseAuthentication();
-
-            app.ConfigureSwagger();
-
-            //app.UseHttpsRedirection();
-            app.UseMvc();
-        }
-
-        public void ConfigureServices(IServiceCollection services)
-        {
-            // authorize mindenhol
-            services.AddMvc(config =>
-            {
-                var policy = new AuthorizationPolicyBuilder()
-                    .AddAuthenticationSchemes(JwtBearerDefaults.AuthenticationScheme)
-                    .RequireAuthenticatedUser()
-                    .Build();
-
-                config.Filters.Add(new AuthorizeFilter(policy));
-            }).SetCompatibilityVersion(CompatibilityVersion.Version_2_2);
-
-            services.AddHttpContextAccessor();
-
-            services.ConfigureAuthorization(Configuration);
-
-            services.ConfigureSwagger();
-
-            services.AddDbContext<ClinicContext>(options => options.UseInMemoryDatabase(databaseName: "Clinic"));
-
-            services.ConfigureDI();
-        }
+      Configuration = builder.Build();
     }
+
+    public static void Configure(IApplicationBuilder app, IHostingEnvironment env)
+    {
+      if (env.IsDevelopment())
+      {
+        app.UseDeveloperExceptionPage();
+      }
+      else
+      {
+        app.UseHsts();
+      }
+
+      app.UseAuthentication();
+
+      app.ConfigureSwagger();
+
+      app.UseMvc();
+    }
+
+    public void ConfigureServices(IServiceCollection services)
+    {
+      // authorize mindenhol
+      services.AddMvc(config =>
+      {
+        var policy = new AuthorizationPolicyBuilder()
+                  .AddAuthenticationSchemes(JwtBearerDefaults.AuthenticationScheme)
+                  .RequireAuthenticatedUser()
+                  .Build();
+
+        config.Filters.Add(new AuthorizeFilter(policy));
+      }).SetCompatibilityVersion(CompatibilityVersion.Version_2_2);
+
+      services.AddHttpContextAccessor();
+
+      services.ConfigureAuthorization(Configuration);
+
+      services.ConfigureSwagger();
+
+      services.AddDbContext<ClinicContext>(options => options.UseInMemoryDatabase(databaseName: "Clinic"));
+
+      services.ConfigureDI();
+    }
+  }
 }

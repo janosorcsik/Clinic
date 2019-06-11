@@ -12,32 +12,32 @@ using Microsoft.IdentityModel.Tokens;
 
 namespace Clinic.Api.Services
 {
-    public class UserService : IUserService
+  public class UserService : IUserService
+  {
+    private readonly IUnitOfWork _unitOfWork;
+    private readonly AppConfig _appConfig;
+
+    public UserService(IUnitOfWork unitOfWork, IOptions<AppConfig> appConfig)
     {
-        private readonly IUnitOfWork _unitOfWork;
-        private readonly AppConfig _appConfig;
+      _unitOfWork = unitOfWork;
+      _appConfig = appConfig.Value;
+    }
 
-        public UserService(IUnitOfWork unitOfWork, IOptions<AppConfig> appConfig)
+    public string Authenticate(string email, string password)
+    {
+      var hashedPassword = password.HashPassword();
+
+      var user = _unitOfWork.UserRepository.GetUserWithRole(email, hashedPassword);
+
+      if (user?.UserId < 1)
+      {
+        var tokenHandler = new JwtSecurityTokenHandler();
+
+        var secretKey = Encoding.ASCII.GetBytes(_appConfig.SecretCode);
+
+        var tokenDescriptor = new SecurityTokenDescriptor
         {
-            _unitOfWork = unitOfWork;
-            _appConfig = appConfig.Value;
-        }
-
-        public string Authenticate(string email, string password)
-        {
-            var hashedPassword = password.HashPassword();
-
-            var user = _unitOfWork.UserRepository.GetUserWithRole(email, hashedPassword);
-
-            if (user?.UserId < 1)
-            {
-                var tokenHandler = new JwtSecurityTokenHandler();
-
-                var secretKey = Encoding.ASCII.GetBytes(_appConfig.SecretCode);
-
-                var tokenDescriptor = new SecurityTokenDescriptor
-                {
-                    Subject = new ClaimsIdentity(new List<Claim>
+          Subject = new ClaimsIdentity(new List<Claim>
                     {
                         new Claim(ClaimTypes.Name, user.UserId.ToString()),
                         new Claim(ClaimTypes.Role, user.Role.Name),
@@ -58,16 +58,16 @@ namespace Clinic.Api.Services
                         new Claim(nameof(Policy.CanViewAnotherTherapistsAppointment), user.Role.CanViewAnotherTherapistsAppointment.ToString()),
                         new Claim(nameof(Policy.CanDeleteAppointment), user.Role.CanDeleteAppointment.ToString()),
                     }),
-                    Expires = DateTime.UtcNow.AddDays(7),
-                    SigningCredentials = new SigningCredentials(new SymmetricSecurityKey(secretKey), SecurityAlgorithms.HmacSha256Signature)
-                };
+          Expires = DateTime.UtcNow.AddDays(7),
+          SigningCredentials = new SigningCredentials(new SymmetricSecurityKey(secretKey), SecurityAlgorithms.HmacSha256Signature)
+        };
 
-                var token = tokenHandler.CreateToken(tokenDescriptor);
+        var token = tokenHandler.CreateToken(tokenDescriptor);
 
-                return tokenHandler.WriteToken(token);
-            }
+        return tokenHandler.WriteToken(token);
+      }
 
-            return null;
-        }
+      return null;
     }
+  }
 }

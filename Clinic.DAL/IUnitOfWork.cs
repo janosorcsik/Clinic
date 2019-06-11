@@ -4,11 +4,11 @@ using Clinic.DAL.Repositories;
 
 namespace Clinic.DAL
 {
-    public interface IUnitOfWork : IDisposable
-    {
-        #region Repositories
-        IUserRepository UserRepository { get; }
-        #endregion
-        Task SaveAsync();
-    }
+  public interface IUnitOfWork : IDisposable
+  {
+    #region Repositories
+    IUserRepository UserRepository { get; }
+    #endregion
+    Task SaveAsync();
+  }
 }
