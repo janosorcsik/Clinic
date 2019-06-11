@@ -1,39 +1,37 @@
 {
   "version": "1.0",
   "defaultProvider": "cdnjs",
-    "libraries": [
-        {
-            "library": "material-design-lite@1.3.0",
-            "destination": "wwwroot/lib/material-design-lite",
-            "files": [
-                "material.grey-teal.min.css",
-                "material.min.js"
-            ]
-        },
-        {
-            "provider": "cdnjs",
-            "library": "jquery-validate@1.19.0",
-            "destination": "wwwroot/lib/jquery-validate/",
-            "files": [
-                "jquery.validate.min.js",
-                "localization/messages_hu.min.js"
-            ]
-        },
-        {
-            "provider": "cdnjs",
-            "library": "jquery@3.4.1",
-            "destination": "wwwroot/lib/jquery/",
-            "files": [
-                "jquery.min.js"
-            ]
-        },
-        {
-            "provider": "cdnjs",
-            "library": "jquery-validation-unobtrusive@3.2.11",
-            "destination": "wwwroot/lib/jquery-validation-unobtrusive/",
-            "files": [
-                "jquery.validate.unobtrusive.min.js"
-            ]
-        }
-    ]
+  "libraries": [
+    {
+      "library": "material-design-lite@1.3.0",
+      "destination": "wwwroot/lib/material-design-lite",
+      "files": ["material.grey-teal.min.css", "material.js", "material.min.js"]
+    },
+    {
+      "provider": "cdnjs",
+      "library": "jquery@3.4.1",
+      "destination": "wwwroot/lib/jquery/",
+      "files": ["jquery.js", "jquery.min.js"]
+    },
+    {
+      "provider": "cdnjs",
+      "library": "jquery-validate@1.19.0",
+      "destination": "wwwroot/lib/jquery-validate/",
+      "files": [
+        "jquery.validate.js",
+        "jquery.validate.min.js",
+        "localization/messages_hu.js",
+        "localization/messages_hu.min.js"
+      ]
+    },
+    {
+      "provider": "cdnjs",
+      "library": "jquery-validation-unobtrusive@3.2.11",
+      "destination": "wwwroot/lib/jquery-validation-unobtrusive/",
+      "files": [
+        "jquery.validate.unobtrusive.js",
+        "jquery.validate.unobtrusive.min.js"
+      ]
+    }
+  ]
 }
