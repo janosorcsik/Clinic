@@ -1,0 +1,15 @@
+{
+  "dotnet-test-explorer.testProjectPath": "**/*.Test.csproj",
+  "dotnet-test-explorer.autoExpandTree": true,
+  "emmet.includeLanguages": {
+    "aspnetcorerazor": "html"
+  },
+  "files.associations": {
+    "*.csproj": "msbuild"
+  },
+  "files.exclude": {
+    "**/.gitignore": true,
+    "**/bin": true,
+    "**/obj": true
+  }
+}
