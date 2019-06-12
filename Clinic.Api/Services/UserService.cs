@@ -59,6 +59,8 @@ namespace Clinic.Api.Services
                         new Claim(nameof(Policy.CanDeleteAppointment), user.Role.CanDeleteAppointment.ToString()),
                     }),
           Expires = DateTime.UtcNow.AddDays(7),
+          IssuedAt = DateTime.UtcNow,
+          NotBefore = DateTime.UtcNow,
           SigningCredentials = new SigningCredentials(new SymmetricSecurityKey(secretKey), SecurityAlgorithms.HmacSha256Signature)
         };
 
