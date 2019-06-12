@@ -44,6 +44,8 @@ namespace Clinic.Api
 
       app.ConfigureSwagger();
 
+      app.UseHttpsRedirection();
+
       app.UseMvc();
     }
 
