@@ -29,7 +29,7 @@ namespace Clinic.Api.Services
 
       var user = _unitOfWork.UserRepository.GetUserWithRole(email, hashedPassword);
 
-      if (user?.UserId < 1)
+      if (user?.UserId > 1)
       {
         var tokenHandler = new JwtSecurityTokenHandler();
 
