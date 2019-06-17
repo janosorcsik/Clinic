@@ -1,4 +1,4 @@
-namespace Clinic.Api.Helpers
+namespace Clinic.Api.Models
 {
     public class AppConfig
     {

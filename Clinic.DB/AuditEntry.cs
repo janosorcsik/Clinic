@@ -8,7 +8,7 @@ namespace Clinic.DB
     public class AuditEntry
     {
         public EntityEntry Entry { get; set; }
-        public long UserId { get; set; }
+        public User User { get; set; }
         public string Table { get; set; }
         public long Key { get; set; }
         public Dictionary<string, object> OldValues { get; } = new Dictionary<string, object>();
@@ -20,7 +20,7 @@ namespace Clinic.DB
         public Audit ToAudit() => new Audit
         {
             Table = Table,
-            UserId = UserId,
+            User = User,
             Key = Key,
             OldValues = OldValues.Count == 0 ? null : JsonConvert.SerializeObject(OldValues),
             NewValues = NewValues.Count == 0 ? null : JsonConvert.SerializeObject(NewValues)

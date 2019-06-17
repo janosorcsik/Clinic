@@ -14,15 +14,9 @@ namespace Clinic.DAL.Repositories
         {
         }
 
-        public async Task CreateUserAsync(User user)
-        {
-            await CreateAsync(user).ConfigureAwait(false);
-        }
+        public async Task CreateUserAsync(User user) => await CreateAsync(user).ConfigureAwait(false);
 
-        public async Task DeleteUserAsync(long id)
-        {
-            await DeleteAsync(id).ConfigureAwait(false);
-        }
+        public async Task DeleteUserAsync(long id) => await DeleteAsync(id).ConfigureAwait(false);
 
         public Task<UserWithRoleDto> GetUserWithRoleAsync(string email, string hashedPassword) =>
           Context.Users.AsNoTracking().Where(x => x.Email == email && x.Password == hashedPassword).Select(x => new UserWithRoleDto

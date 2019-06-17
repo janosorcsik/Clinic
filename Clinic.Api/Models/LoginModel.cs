@@ -2,7 +2,7 @@ using System.ComponentModel.DataAnnotations;
 using Clinic.Core.Attributes;
 using Clinic.Core.Resources;
 
-namespace Clinic.Api.Entities
+namespace Clinic.Api.Models
 {
     public class LoginModel
     {

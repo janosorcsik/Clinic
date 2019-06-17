@@ -4,7 +4,7 @@ using System.IdentityModel.Tokens.Jwt;
 using System.Security.Claims;
 using System.Text;
 using System.Threading.Tasks;
-using Clinic.Api.Helpers;
+using Clinic.Api.Models;
 using Clinic.Core;
 using Clinic.Core.Enums;
 using Clinic.DAL.Dtos;

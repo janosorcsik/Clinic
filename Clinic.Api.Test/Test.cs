@@ -13,45 +13,43 @@ namespace Clinic.Api.Test
     [TestClass]
     public class Test
     {
-        private ClinicContext context;
-
-        [TestInitialize]
-        public void Initialize() => context = ConnectionFactory.CreateTestContext();
-
         [TestMethod]
         public async Task IsDeleted_flag_and_audit_works_Async()
         {
-            using (var unitOfWork = new UnitOfWorkFactory().CreateUnitOfWork(context))
+            using (var context = new ContextFactory().CreateContext())
             {
-                var user = Builder<User>.CreateNew().Build();
+                using (var unitOfWork = new UnitOfWorkFactory().CreateUnitOfWork(context))
+                {
+                    var user = Builder<User>.CreateNew().Build();
 
-                await unitOfWork.UserRepository.CreateUserAsync(user).ConfigureAwait(false);
+                    await unitOfWork.UserRepository.CreateUserAsync(user).ConfigureAwait(false);
 
-                await unitOfWork.SaveAsync().ConfigureAwait(false);
+                    await unitOfWork.SaveAsync().ConfigureAwait(false);
 
-                var savedUser = await context.Users.FindAsync(user.Id).ConfigureAwait(false);
+                    var savedUser = await context.Users.FindAsync(user.Id).ConfigureAwait(false);
 
-                Assert.AreEqual(user.Email, savedUser.Email);
-                Assert.AreEqual(user.UserName, savedUser.UserName);
-                Assert.AreEqual(user.Password, savedUser.Password);
-                Assert.AreEqual(user.PhoneNumber, savedUser.PhoneNumber);
-                Assert.AreEqual(user.Picture, savedUser.Picture);
+                    Assert.AreEqual(user.Email, savedUser.Email);
+                    Assert.AreEqual(user.UserName, savedUser.UserName);
+                    Assert.AreEqual(user.Password, savedUser.Password);
+                    Assert.AreEqual(user.PhoneNumber, savedUser.PhoneNumber);
+                    Assert.AreEqual(user.Picture, savedUser.Picture);
 
-                var valueAfterAdd = (bool)context.Entry(user).Property(ShadowProperty.IsDeleted).CurrentValue;
+                    var valueAfterAdd = (bool)context.Entry(user).Property(ShadowProperty.IsDeleted).CurrentValue;
 
-                Assert.IsFalse(valueAfterAdd);
+                    Assert.IsFalse(valueAfterAdd);
 
-                await unitOfWork.UserRepository.DeleteUserAsync(user.Id).ConfigureAwait(false);
+                    await unitOfWork.UserRepository.DeleteUserAsync(user.Id).ConfigureAwait(false);
 
-                await unitOfWork.SaveAsync().ConfigureAwait(false);
+                    await unitOfWork.SaveAsync().ConfigureAwait(false);
 
-                var valueAfterDelete = (bool)context.Entry(user).Property(ShadowProperty.IsDeleted).CurrentValue;
+                    var valueAfterDelete = (bool)context.Entry(user).Property(ShadowProperty.IsDeleted).CurrentValue;
 
-                Assert.IsTrue(valueAfterDelete);
+                    Assert.IsTrue(valueAfterDelete);
 
-                var auditCounts = context.Audits.Count();
+                    var auditCounts = context.Audits.Count();
 
-                Assert.AreEqual(2, auditCounts);
+                    Assert.AreEqual(2, auditCounts);
+                }
             }
         }
     }

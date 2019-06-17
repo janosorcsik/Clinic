@@ -14,7 +14,6 @@ namespace Clinic.DB.Entitities.EntityConfigurations
             builder.Property(a => a.Key).IsRequired();
             builder.Property(a => a.OldValues).IsUnicode();
             builder.Property(a => a.NewValues).IsRequired().IsUnicode();
-            builder.Property(a => a.UserId).IsRequired().IsUnicode();
         }
     }
 }

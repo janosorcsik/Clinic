@@ -9,6 +9,6 @@ namespace Clinic.DB.Entitities
         public long Key { get; set; }
         public string OldValues { get; set; }
         public string NewValues { get; set; }
-        public long UserId { get; set; }
+        public virtual User User { get; set; }
     }
 }

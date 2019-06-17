@@ -1,12 +1,9 @@
-﻿using Clinic.DB;
+using Clinic.DB;
 
 namespace Clinic.DAL.UnitOfWork
 {
     public class UnitOfWorkFactory : IUnitOfWorkFactory
     {
-        public IUnitOfWork CreateUnitOfWork(ClinicContext context)
-        {
-            return new UnitOfWork(context);
-        }
+        public IUnitOfWork CreateUnitOfWork(ClinicContext context) => new UnitOfWork(context);
     }
 }

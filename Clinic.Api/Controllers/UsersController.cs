@@ -1,5 +1,5 @@
 using System.Threading.Tasks;
-using Clinic.Api.Entities;
+using Clinic.Api.Models;
 using Clinic.Api.Services;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
@@ -13,10 +13,7 @@ namespace Clinic.Api.Controllers
     {
         private readonly IUserService _userService;
 
-        public UsersController(IUserService userService)
-        {
-            _userService = userService;
-        }
+        public UsersController(IUserService userService) => _userService = userService;
 
         [AllowAnonymous]
         [HttpPost]

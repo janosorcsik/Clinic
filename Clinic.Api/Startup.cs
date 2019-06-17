@@ -1,6 +1,4 @@
-using Clinic.Api.Entities;
 using Clinic.Api.Helpers;
-using Clinic.Core;
 using Clinic.DB;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Authorization;
@@ -57,7 +55,7 @@ namespace Clinic.Api
 
             services.ConfigureSwagger();
 
-            services.AddDbContext<ClinicContext>(options => options.UseInMemoryDatabase(databaseName: "Clinic"));
+            services.AddDbContext<ClinicContext>(options => options.UseSqlServer(Configuration.GetConnectionString("ClinicConnection")));
 
             services.ConfigureDI();
 

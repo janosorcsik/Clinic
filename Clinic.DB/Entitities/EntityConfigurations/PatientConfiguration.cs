@@ -10,7 +10,7 @@ namespace Clinic.DB.Entitities.EntityConfigurations
         {
             builder.ToTable("Patients");
             builder.Property(p => p.Address).IsRequired().IsUnicode();
-            builder.Property(p => p.BirthDate).IsRequired();
+            builder.Property(p => p.BirthDate).IsRequired().HasColumnType("date");
             builder.Property(p => p.IsActive).IsRequired();
             builder.Property(p => p.TAJNumber).IsRequired().IsUnicode().HasMaxLength(Length.TAJNumber).IsFixedLength(true);
         }

@@ -27,10 +27,6 @@ namespace Clinic.DB
         public virtual DbSet<TreatmentRoom> TreatmentRooms { get; set; }
         #endregion
 
-        public ClinicContext()
-        {
-        }
-
         public ClinicContext(DbContextOptions<ClinicContext> options, IHttpContextAccessor httpContext)
             : base(options) => _httpContext = httpContext;
 
@@ -117,6 +113,8 @@ namespace Clinic.DB
 
             long.TryParse(_httpContext.HttpContext.User.Claims.FirstOrDefault(c => c.Type == ClaimTypes.Name)?.Value, out var userId);
 
+            var user = Users.Find(userId);
+
             foreach (var entry in ChangeTracker.Entries())
             {
                 if (entry.Entity is Audit || entry.State == EntityState.Detached || entry.State == EntityState.Unchanged)
@@ -141,7 +139,7 @@ namespace Clinic.DB
                 {
                     Entry = entry,
                     Table = entry.Metadata.Relational().TableName,
-                    UserId = userId
+                    User = user
                 };
 
                 auditEntries.Add(auditEntry);

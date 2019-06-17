@@ -1,5 +1,6 @@
 using System;
 using System.Text;
+using Clinic.Api.Models;
 using Clinic.Api.Services;
 using Clinic.Core.Constants;
 using Clinic.Core.Enums;
