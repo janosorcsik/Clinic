@@ -8,6 +8,6 @@ namespace Clinic.DAL.Repositories
     {
         Task CreateUserAsync(User user);
         Task DeleteUserAsync(long id);
-        Task<UserWithRoleDto> GetUserWithRoleAsync(string email, string hashedPassword);
+        Task<UserWithRoleDto> GetUserWithRoleAsync(string email);
     }
 }

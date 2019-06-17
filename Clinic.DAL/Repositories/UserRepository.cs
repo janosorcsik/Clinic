@@ -18,30 +18,30 @@ namespace Clinic.DAL.Repositories
 
         public async Task DeleteUserAsync(long id) => await DeleteAsync(id).ConfigureAwait(false);
 
-        public Task<UserWithRoleDto> GetUserWithRoleAsync(string email, string hashedPassword) =>
-          Context.Users.AsNoTracking().Where(x => x.Email == email && x.Password == hashedPassword).Select(x => new UserWithRoleDto
-          {
-              UserId = x.Id,
-              Role = new RoleDto
-              {
-                  Name = x.Role.Name,
+        public Task<UserWithRoleDto> GetUserWithRoleAsync(string email) => Context.Users.AsNoTracking().Where(x => x.Email == email).Select(x => new UserWithRoleDto
+        {
+            UserId = x.Id,
+            Password = x.Password,
+            Role = new RoleDto
+            {
+                Name = x.Role.Name,
 
-                  CanViewPatient = x.Role.CanViewPatient,
-                  CanEditPatient = x.Role.CanEditPatient,
-                  CanDeletePatient = x.Role.CanDeletePatient,
+                CanViewPatient = x.Role.CanViewPatient,
+                CanEditPatient = x.Role.CanEditPatient,
+                CanDeletePatient = x.Role.CanDeletePatient,
 
-                  CanViewTherapist = x.Role.CanViewTherapist,
-                  CanEditTherapist = x.Role.CanEditTherapist,
-                  CanDeleteTherapist = x.Role.CanDeleteTherapist,
+                CanViewTherapist = x.Role.CanViewTherapist,
+                CanEditTherapist = x.Role.CanEditTherapist,
+                CanDeleteTherapist = x.Role.CanDeleteTherapist,
 
-                  CanEditClinicOpeningHours = x.Role.CanEditClinicOpeningHours,
-                  CanEditClinicPicture = x.Role.CanEditClinicPicture,
-                  CanEditClinicText = x.Role.CanEditClinicText,
+                CanEditClinicOpeningHours = x.Role.CanEditClinicOpeningHours,
+                CanEditClinicPicture = x.Role.CanEditClinicPicture,
+                CanEditClinicText = x.Role.CanEditClinicText,
 
-                  CanEditAppointment = x.Role.CanEditAppointment,
-                  CanViewAnotherTherapistsAppointment = x.Role.CanViewAnotherTherapistsAppointment,
-                  CanDeleteAppointment = x.Role.CanDeleteAppointment
-              }
-          }).FirstOrDefaultAsync();
+                CanEditAppointment = x.Role.CanEditAppointment,
+                CanViewAnotherTherapistsAppointment = x.Role.CanViewAnotherTherapistsAppointment,
+                CanDeleteAppointment = x.Role.CanDeleteAppointment
+            }
+        }).FirstOrDefaultAsync();
     }
 }

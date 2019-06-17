@@ -30,15 +30,13 @@ namespace Clinic.Api.Services
 
         public async Task<string> AuthenticateAsync(string email, string password)
         {
-            var hashedPassword = password.HashPassword();
-
             UserWithRoleDto user;
             using (var unitOfWork = _unitOfWorkFactory.CreateUnitOfWork(_context))
             {
-                user = await unitOfWork.UserRepository.GetUserWithRoleAsync(email, hashedPassword).ConfigureAwait(false);
+                user = await unitOfWork.UserRepository.GetUserWithRoleAsync(email).ConfigureAwait(false);
             }
 
-            if (user?.UserId > 1)
+            if (user?.Password.VerifyHashedPassword(password) == true)
             {
                 var tokenHandler = new JwtSecurityTokenHandler();
 
