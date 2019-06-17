@@ -1,21 +1,21 @@
 ﻿namespace Clinic.Core.Enums
 {
-  public enum Policy
-  {
-    CanViewPatient,
-    CanEditPatient,
-    CanDeletePatient,
+    public enum Policy
+    {
+        CanViewPatient,
+        CanEditPatient,
+        CanDeletePatient,
 
-    CanViewTherapist,
-    CanEditTherapist,
-    CanDeleteTherapist,
+        CanViewTherapist,
+        CanEditTherapist,
+        CanDeleteTherapist,
 
-    CanEditClinicOpeningHours,
-    CanEditClinicPicture,
-    CanEditClinicText,
+        CanEditClinicOpeningHours,
+        CanEditClinicPicture,
+        CanEditClinicText,
 
-    CanEditAppointment,
-    CanViewAnotherTherapistsAppointment,
-    CanDeleteAppointment,
-  }
+        CanEditAppointment,
+        CanViewAnotherTherapistsAppointment,
+        CanDeleteAppointment,
+    }
 }

@@ -3,44 +3,53 @@ using System.Collections.Generic;
 using System.IdentityModel.Tokens.Jwt;
 using System.Security.Claims;
 using System.Text;
+using System.Threading.Tasks;
 using Clinic.Api.Helpers;
 using Clinic.Core;
 using Clinic.Core.Enums;
-using Clinic.DAL;
+using Clinic.DAL.Dtos;
+using Clinic.DAL.UnitOfWork;
+using Clinic.DB;
 using Microsoft.Extensions.Options;
 using Microsoft.IdentityModel.Tokens;
 
 namespace Clinic.Api.Services
 {
-  public class UserService : IUserService
-  {
-    private readonly IUnitOfWork _unitOfWork;
-    private readonly AppConfig _appConfig;
-
-    public UserService(IUnitOfWork unitOfWork, IOptions<AppConfig> appConfig)
+    public class UserService : IUserService
     {
-      _unitOfWork = unitOfWork;
-      _appConfig = appConfig.Value;
-    }
+        private readonly ClinicContext _context;
+        private readonly IUnitOfWorkFactory _unitOfWorkFactory;
+        private readonly AppConfig _appConfig;
 
-    public string Authenticate(string email, string password)
-    {
-      var hashedPassword = password.HashPassword();
-
-      var user = _unitOfWork.UserRepository.GetUserWithRole(email, hashedPassword);
-
-      if (user?.UserId > 1)
-      {
-        var tokenHandler = new JwtSecurityTokenHandler();
-
-        var secretKey = Encoding.ASCII.GetBytes(_appConfig.SecretCode);
-
-        var tokenDescriptor = new SecurityTokenDescriptor
+        public UserService(ClinicContext context, IUnitOfWorkFactory unitOfWorkFactory, IOptions<AppConfig> appConfig)
         {
-          Subject = new ClaimsIdentity(new List<Claim>
+            _context = context;
+            _unitOfWorkFactory = unitOfWorkFactory;
+            _appConfig = appConfig.Value;
+        }
+
+        public async Task<string> AuthenticateAsync(string email, string password)
+        {
+            var hashedPassword = password.HashPassword();
+
+            UserWithRoleDto user;
+            using (var unitOfWork = _unitOfWorkFactory.CreateUnitOfWork(_context))
+            {
+                user = await unitOfWork.UserRepository.GetUserWithRoleAsync(email, hashedPassword).ConfigureAwait(false);
+            }
+
+            if (user?.UserId > 1)
+            {
+                var tokenHandler = new JwtSecurityTokenHandler();
+
+                var secretKey = Encoding.ASCII.GetBytes(_appConfig.SecretCode);
+
+                var tokenDescriptor = new SecurityTokenDescriptor
+                {
+                    Subject = new ClaimsIdentity(new List<Claim>
                     {
-                        new Claim(ClaimTypes.Name, user.UserId.ToString()),
                         new Claim(ClaimTypes.Role, user.Role.Name),
+                        new Claim(ClaimTypes.Name, user.UserId.ToString()),
 
                         new Claim(nameof(Policy.CanViewPatient), user.Role.CanViewPatient.ToString()),
                         new Claim(nameof(Policy.CanEditPatient), user.Role.CanEditPatient.ToString()),
@@ -58,18 +67,18 @@ namespace Clinic.Api.Services
                         new Claim(nameof(Policy.CanViewAnotherTherapistsAppointment), user.Role.CanViewAnotherTherapistsAppointment.ToString()),
                         new Claim(nameof(Policy.CanDeleteAppointment), user.Role.CanDeleteAppointment.ToString()),
                     }),
-          Expires = DateTime.UtcNow.AddDays(7),
-          IssuedAt = DateTime.UtcNow,
-          NotBefore = DateTime.UtcNow,
-          SigningCredentials = new SigningCredentials(new SymmetricSecurityKey(secretKey), SecurityAlgorithms.HmacSha256Signature)
-        };
+                    Expires = DateTime.UtcNow.AddDays(7),
+                    IssuedAt = DateTime.UtcNow,
+                    NotBefore = DateTime.UtcNow,
+                    SigningCredentials = new SigningCredentials(new SymmetricSecurityKey(secretKey), SecurityAlgorithms.HmacSha256Signature)
+                };
 
-        var token = tokenHandler.CreateToken(tokenDescriptor);
+                var token = tokenHandler.CreateToken(tokenDescriptor);
 
-        return tokenHandler.WriteToken(token);
-      }
+                return tokenHandler.WriteToken(token);
+            }
 
-      return null;
+            return null;
+        }
     }
-  }
 }

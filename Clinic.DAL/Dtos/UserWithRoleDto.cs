@@ -1,8 +1,8 @@
 namespace Clinic.DAL.Dtos
 {
-  public class UserWithRoleDto
-  {
-    public long UserId { get; set; }
-    public RoleDto Role { get; set; }
-  }
+    public class UserWithRoleDto
+    {
+        public long UserId { get; set; }
+        public RoleDto Role { get; set; }
+    }
 }

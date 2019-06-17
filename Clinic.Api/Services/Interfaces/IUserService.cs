@@ -1,7 +1,9 @@
+using System.Threading.Tasks;
+
 namespace Clinic.Api.Services
 {
-  public interface IUserService
-  {
-    string Authenticate(string email, string password);
-  }
+    public interface IUserService
+    {
+        Task<string> AuthenticateAsync(string email, string password);
+    }
 }

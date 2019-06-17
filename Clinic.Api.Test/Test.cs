@@ -1,6 +1,8 @@
 using System.Linq;
+using System.Threading.Tasks;
 using Clinic.Api.Test.Helpers;
 using Clinic.Core.Constants;
+using Clinic.DAL.UnitOfWork;
 using Clinic.DB;
 using Clinic.DB.Entitities;
 using FizzWare.NBuilder;
@@ -8,47 +10,49 @@ using Microsoft.VisualStudio.TestTools.UnitTesting;
 
 namespace Clinic.Api.Test
 {
-  [TestClass]
-  public class Test
-  {
-    private ClinicContext context;
-
-    [TestInitialize]
-    public void Initialize() => context = ConnectionFactory.CreateTestContext();
-
-    [TestMethod]
-    public void IsDeleted_flag_and_audit_works()
+    [TestClass]
+    public class Test
     {
-      var user = Builder<User>.CreateNew().Build();
+        private ClinicContext context;
 
-      context.Users.Add(user);
-      context.SaveChanges();
+        [TestInitialize]
+        public void Initialize() => context = ConnectionFactory.CreateTestContext();
 
-      var savedUser = context.Users.Find(user.Id);
+        [TestMethod]
+        public async Task IsDeleted_flag_and_audit_works_Async()
+        {
+            using (var unitOfWork = new UnitOfWorkFactory().CreateUnitOfWork(context))
+            {
+                var user = Builder<User>.CreateNew().Build();
 
-      Assert.AreEqual(user.Email, savedUser.Email);
-      Assert.AreEqual(user.UserName, savedUser.UserName);
-      Assert.AreEqual(user.Password, savedUser.Password);
-      Assert.AreEqual(user.PhoneNumber, savedUser.PhoneNumber);
-      Assert.AreEqual(user.Picture, savedUser.Picture);
+                await unitOfWork.UserRepository.CreateUserAsync(user).ConfigureAwait(false);
 
-      var valueAfterAdd = (bool)context.Entry(user).Property(ShadowProperty.IsDeleted).CurrentValue;
+                await unitOfWork.SaveAsync().ConfigureAwait(false);
 
-      Assert.IsFalse(valueAfterAdd);
+                var savedUser = await context.Users.FindAsync(user.Id).ConfigureAwait(false);
 
-      context.Users.Remove(user);
-      context.SaveChanges();
+                Assert.AreEqual(user.Email, savedUser.Email);
+                Assert.AreEqual(user.UserName, savedUser.UserName);
+                Assert.AreEqual(user.Password, savedUser.Password);
+                Assert.AreEqual(user.PhoneNumber, savedUser.PhoneNumber);
+                Assert.AreEqual(user.Picture, savedUser.Picture);
 
-      var valueAfterDelete = (bool)context.Entry(user).Property(ShadowProperty.IsDeleted).CurrentValue;
+                var valueAfterAdd = (bool)context.Entry(user).Property(ShadowProperty.IsDeleted).CurrentValue;
 
-      Assert.IsTrue(valueAfterDelete);
+                Assert.IsFalse(valueAfterAdd);
 
-      var auditCounts = context.Audits.Count();
+                await unitOfWork.UserRepository.DeleteUserAsync(user.Id).ConfigureAwait(false);
 
-      Assert.AreEqual(2, auditCounts);
+                await unitOfWork.SaveAsync().ConfigureAwait(false);
+
+                var valueAfterDelete = (bool)context.Entry(user).Property(ShadowProperty.IsDeleted).CurrentValue;
+
+                Assert.IsTrue(valueAfterDelete);
+
+                var auditCounts = context.Audits.Count();
+
+                Assert.AreEqual(2, auditCounts);
+            }
+        }
     }
-
-    [TestCleanup]
-    public void Cleanup() => context?.Dispose();
-  }
 }

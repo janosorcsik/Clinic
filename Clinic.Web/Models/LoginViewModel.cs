@@ -4,17 +4,17 @@ using Clinic.Core.Resources;
 
 namespace Clinic.Web.Models
 {
-  public class LoginViewModel
-  {
-    [ClinicRequired]
-    [ClinicEmailAddress]
-    [Display(Name = nameof(ClinicResource.Email), ResourceType = typeof(ClinicResource))]
-    public string Email { get; set; }
+    public class LoginViewModel
+    {
+        [ClinicRequired]
+        [ClinicEmailAddress]
+        [Display(Name = nameof(ClinicResource.Email), ResourceType = typeof(ClinicResource))]
+        public string Email { get; set; }
 
-    [ClinicRequired]
-    [Display(Name = nameof(ClinicResource.Password), ResourceType = typeof(ClinicResource))]
-    public string Password { get; set; }
+        [ClinicRequired]
+        [Display(Name = nameof(ClinicResource.Password), ResourceType = typeof(ClinicResource))]
+        public string Password { get; set; }
 
-    public string ReturnUrl { get; set; }
-  }
+        public string ReturnUrl { get; set; }
+    }
 }

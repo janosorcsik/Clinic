@@ -3,12 +3,12 @@ using Clinic.Core.Resources;
 
 namespace Clinic.Core.Attributes
 {
-  public sealed class ClinicRequiredAttribute : RequiredAttribute
-  {
-    public ClinicRequiredAttribute()
+    public sealed class ClinicRequiredAttribute : RequiredAttribute
     {
-      ErrorMessageResourceName = nameof(ClinicResource.Required);
-      ErrorMessageResourceType = typeof(ClinicResource);
+        public ClinicRequiredAttribute()
+        {
+            ErrorMessageResourceName = nameof(ClinicResource.Required);
+            ErrorMessageResourceType = typeof(ClinicResource);
+        }
     }
-  }
 }

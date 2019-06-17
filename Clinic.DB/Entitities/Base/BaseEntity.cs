@@ -4,10 +4,10 @@ using Clinic.DB.Entitities.Base.Interfaces;
 
 namespace Clinic.DB.Entitities
 {
-  public abstract class BaseEntity : IEntity
-  {
-    [Key]
-    [DatabaseGenerated(DatabaseGeneratedOption.Identity)]
-    public long Id { get; set; }
-  }
+    public abstract class BaseEntity : IEntity
+    {
+        [Key]
+        [DatabaseGenerated(DatabaseGeneratedOption.Identity)]
+        public long Id { get; set; }
+    }
 }

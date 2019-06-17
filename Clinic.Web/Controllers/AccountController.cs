@@ -7,25 +7,36 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace Clinic.Web.Controllers
 {
-  public class AccountController : Controller
-  {
-    [HttpGet]
-    public IActionResult Login(string returnUrl = "")
+    public class AccountController : Controller
     {
-      var model = new LoginViewModel { ReturnUrl = returnUrl };
-      return View(model);
-    }
+        [HttpGet]
+        public IActionResult Login(string returnUrl = "")
+        {
+            var model = new LoginViewModel { ReturnUrl = returnUrl };
+            return View(model);
+        }
 
-    [HttpPost]
-    [ValidateAntiForgeryToken]
-    public IActionResult Login(LoginViewModel model)
-    {
-      if (ModelState.IsValid)
-      {
-        RedirectToAction("Index", "Home");
-      }
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public IActionResult Login(LoginViewModel model)
+        {
+            if (ModelState.IsValid)
+            {
+                //         var claims = new List<Claim>
+                // {
+                //    new Claim(ClaimTypes.Name, myUser.Name)
+                // };
+                //         var props = new AuthenticationProperties
+                //         {
+                //           IsPersistent = persistCookie,
+                //           ExpiresUtc = DateTime.UtcNow.AddYears(1)
+                //         };
 
-      return View(model);
+                //         var identity = new ClaimsIdentity(claims, CookieAuthenticationDefaults.AuthenticationScheme);
+                //         await HttpContext.Authentication.SignInAsync(CookieAuthenticationDefaults.AuthenticationScheme, new ClaimsPrincipal(identity), props);
+            }
+
+            return View(model);
+        }
     }
-  }
 }
