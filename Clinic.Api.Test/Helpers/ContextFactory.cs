@@ -8,7 +8,7 @@ using NSubstitute;
 
 namespace Clinic.Api.Test.Helpers
 {
-  public class ContextFactory : IDisposable
+    public class ContextFactory : IDisposable
     {
         private DbConnection _connection;
 

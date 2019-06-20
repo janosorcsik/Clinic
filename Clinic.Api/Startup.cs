@@ -1,4 +1,5 @@
 using Clinic.Api.Helpers;
+using Clinic.Core.Attributes;
 using Clinic.DB;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Authorization;
@@ -67,6 +68,7 @@ namespace Clinic.Api
               .Build();
 
                 config.Filters.Add(new AuthorizeFilter(policy));
+                config.Filters.Add(typeof(ClinicApiExceptionFilterAttribute));
             }).SetCompatibilityVersion(CompatibilityVersion.Version_2_2);
         }
     }
