@@ -8,50 +8,34 @@ using NSubstitute;
 
 namespace Clinic.Api.Test.Helpers
 {
-    public class ContextFactory : IDisposable
+    public class ContextFactory
     {
         private DbConnection _connection;
-
-        private DbContextOptions<ClinicContext> CreateOptions() => new DbContextOptionsBuilder<ClinicContext>()
-                .UseSqlite(_connection).Options;
 
         public ClinicContext CreateContext()
         {
             var httpContext = Substitute.For<IHttpContextAccessor>();
 
-            if (_connection == null)
-            {
-                _connection = new SqliteConnection("DataSource=:memory:");
-                _connection.Open();
+            _connection = new SqliteConnection("datasource =:memory");
 
-                var options = CreateOptions();
-                using (var context = new ClinicContext(options, httpContext))
-                {
-                    context.Database.EnsureCreated();
-                }
-            }
+            var optionsBuilder = new DbContextOptionsBuilder<ClinicContext>();
+            optionsBuilder.UseSqlite(_connection);
 
-            return new ClinicContext(CreateOptions(), httpContext);
-        }
+            var context = new ClinicContext(optionsBuilder.Options, httpContext);
 
-        #region IDisposable
-        private bool _disposed;
+            context.Database.EnsureDeleted();
+            context.Database.EnsureCreated();
 
-        protected virtual void Dispose(bool disposing)
-        {
-            if (!_disposed && disposing)
-            {
-                _connection?.Dispose();
-            }
-
-            _disposed = true;
+            return context;
         }
 
         public void Dispose()
         {
-            Dispose(true);
-            GC.SuppressFinalize(this);
+            if (_connection != null)
+            {
+                _connection.Dispose();
+                _connection = null;
+            }
         }
-        #endregion
     }
 }
