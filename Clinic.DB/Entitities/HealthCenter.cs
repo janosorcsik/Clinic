@@ -4,6 +4,11 @@ namespace Clinic.DB.Entitities
 {
     public class HealthCenter : BaseEntity
     {
+        public HealthCenter()
+        {
+            TreatmentRooms = new HashSet<TreatmentRoom>();
+        }
+
         public string DataCardDefaultDescription { get; set; }
         public string HealthCenterName { get; set; }
         public string Picture { get; set; }
