@@ -8,7 +8,7 @@ using NSubstitute;
 
 namespace Clinic.Api.Test.Helpers
 {
-    public class ContextFactory
+  public class ContextFactory : IDisposable
     {
         private DbConnection _connection;
 
@@ -29,13 +29,24 @@ namespace Clinic.Api.Test.Helpers
             return context;
         }
 
+        #region IDisposable
+        private bool _disposed;
+
+        protected virtual void Dispose(bool disposing)
+        {
+            if (!_disposed && disposing)
+            {
+                _connection?.Dispose();
+            }
+
+            _disposed = true;
+        }
+
         public void Dispose()
         {
-            if (_connection != null)
-            {
-                _connection.Dispose();
-                _connection = null;
-            }
+            Dispose(true);
+            GC.SuppressFinalize(this);
         }
+        #endregion
     }
 }
