@@ -11,7 +11,7 @@
     <div class="mdl-card__title mdl-color--grey-800">
         <img class="clinic-logo-image" src="~/img/clinic_logo.png">
     </div>
-    @using (Html.BeginForm("Login", "Account", new { ReturnUrl = ViewBag.ReturnUrl }, FormMethod.Post))
+    @using (Html.BeginForm("LoginAsync", "Account", new { ReturnUrl = ViewBag.ReturnUrl }, FormMethod.Post))
     {
         @Html.AntiForgeryToken()
         <div class="mdl-card__supporting-text">

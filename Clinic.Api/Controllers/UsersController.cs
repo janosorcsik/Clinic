@@ -20,7 +20,7 @@ namespace Clinic.Api.Controllers
         [ProducesResponseType(typeof(string), StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status404NotFound)]
         [ProducesDefaultResponseType]
-        public async Task<IActionResult> Async([FromBody]LoginModel login)
+        public async Task<IActionResult> LoginAsync([FromBody]LoginModel login)
         {
             var token = await _userService.AuthenticateAsync(login.Email, login.Password).ConfigureAwait(false);
 

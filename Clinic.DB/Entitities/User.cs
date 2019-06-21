@@ -4,10 +4,7 @@ namespace Clinic.DB.Entitities
 {
     public class User : BaseEntity
     {
-        public User()
-        {
-            HealthCenters = new HashSet<HealthCenter>();
-        }
+        public User() => HealthCenters = new HashSet<HealthCenter>();
 
         public string Email { get; set; }
         public string UserName { get; set; }

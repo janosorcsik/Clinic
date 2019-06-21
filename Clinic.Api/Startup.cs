@@ -63,9 +63,9 @@ namespace Clinic.Api
             services.AddMvc(config =>
             {
                 var policy = new AuthorizationPolicyBuilder()
-              .AddAuthenticationSchemes(JwtBearerDefaults.AuthenticationScheme)
-              .RequireAuthenticatedUser()
-              .Build();
+                .AddAuthenticationSchemes(JwtBearerDefaults.AuthenticationScheme)
+                .RequireAuthenticatedUser()
+                .Build();
 
                 config.Filters.Add(new AuthorizeFilter(policy));
                 config.Filters.Add(typeof(ClinicApiExceptionFilterAttribute));
