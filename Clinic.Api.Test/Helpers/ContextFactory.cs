@@ -12,21 +12,26 @@ namespace Clinic.Api.Test.Helpers
     {
         private DbConnection _connection;
 
+        private DbContextOptions<ClinicContext> CreateOptions() => new DbContextOptionsBuilder<ClinicContext>()
+               .UseSqlite(_connection).Options;
+
         public ClinicContext CreateContext()
         {
             var httpContext = Substitute.For<IHttpContextAccessor>();
 
-            _connection = new SqliteConnection("datasource =:memory");
+            if (_connection == null)
+            {
+                _connection = new SqliteConnection("DataSource=:memory:");
+                _connection.Open();
 
-            var optionsBuilder = new DbContextOptionsBuilder<ClinicContext>();
-            optionsBuilder.UseSqlite(_connection);
+                var options = CreateOptions();
+                using (var context = new ClinicContext(options, httpContext))
+                {
+                    context.Database.EnsureCreated();
+                }
+            }
 
-            var context = new ClinicContext(optionsBuilder.Options, httpContext);
-
-            context.Database.EnsureDeleted();
-            context.Database.EnsureCreated();
-
-            return context;
+            return new ClinicContext(CreateOptions(), httpContext);
         }
 
         #region IDisposable
