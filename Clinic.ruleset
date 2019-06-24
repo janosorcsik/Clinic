@@ -90,28 +90,30 @@
     <Rule Id="S1696" Action="Warning" />
     <Rule Id="S2699" Action="Warning" />
     <Rule Id="S3168" Action="Error" />
+    <Rule Id="S3904" Action="None" />
     <Rule Id="S4586" Action="Error" />
   </Rules>
   <Rules AnalyzerId="StyleCop.Analyzers" RuleNamespace="StyleCop.Analyzers">
-    <Rule Id="SA0001" Action="Hidden" />
+    <Rule Id="SA0001" Action="None" />
     <Rule Id="SA1005" Action="None" />
     <Rule Id="SA1101" Action="None" />
     <Rule Id="SA1118" Action="None" />
     <Rule Id="SA1121" Action="Error" />
     <Rule Id="SA1122" Action="Error" />
-    <Rule Id="SA1123" Action="Hidden" />
-    <Rule Id="SA1124" Action="Hidden" />
+    <Rule Id="SA1123" Action="None" />
+    <Rule Id="SA1124" Action="None" />
     <Rule Id="SA1200" Action="None" />
     <Rule Id="SA1201" Action="None" />
     <Rule Id="SA1202" Action="None" />
     <Rule Id="SA1309" Action="None" />
     <Rule Id="SA1310" Action="Error" />
     <Rule Id="SA1401" Action="Error" />
-    <Rule Id="SA1413" Action="Hidden" />
+    <Rule Id="SA1413" Action="None" />
     <Rule Id="SA1503" Action="Error" />
-    <Rule Id="SA1516" Action="Hidden" />
-    <Rule Id="SA1600" Action="Hidden" />
-    <Rule Id="SA1602" Action="Hidden" />
+    <Rule Id="SA1516" Action="None" />
+    <Rule Id="SA1600" Action="None" />
+    <Rule Id="SA1601" Action="None" />
+    <Rule Id="SA1602" Action="None" />
     <Rule Id="SA1633" Action="None" />
     <Rule Id="SA1652" Action="None" />
   </Rules>

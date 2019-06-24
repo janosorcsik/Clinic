@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Threading.Tasks;
 using Clinic.DAL.Repositories;
 using Clinic.DB;
@@ -16,6 +16,9 @@ namespace Clinic.DAL.UnitOfWork
         #region Repositories
         private IUserRepository _userRepository;
         public IUserRepository UserRepository => _userRepository ?? (_userRepository = new UserRepository(_context));
+
+        private IPatientRepository _patientRepository;
+        public IPatientRepository PatientRepository => _patientRepository ?? (_patientRepository = new PatientRepository(_context));
         #endregion
 
         #region IDisposable

@@ -1,4 +1,5 @@
-using System.Collections.Generic;
+using System.IdentityModel.Tokens.Jwt;
+using System.Net.Http;
 using System.Security.Claims;
 using System.Threading.Tasks;
 using Clinic.Web.Models;
@@ -26,24 +27,33 @@ namespace Clinic.Web.Controllers
         {
             if (ModelState.IsValid)
             {
-                var claims = new List<Claim>
+                var result = await new AuthorizationClient(new HttpClient()).LoginAsync(new LoginModel
                 {
-                    new Claim(ClaimTypes.Name, "jani")
-                };
+                    Password = model.Password,
+                    Email = model.Email
+                }).ConfigureAwait(false);
 
-                var identity = new ClaimsIdentity(claims, CookieAuthenticationDefaults.AuthenticationScheme);
-
-                var principal = new ClaimsPrincipal(identity);
-
-                await HttpContext.SignInAsync(CookieAuthenticationDefaults.AuthenticationScheme, principal).ConfigureAwait(false);
-
-                if (Url.IsLocalUrl(model.ReturnUrl))
+                if (result != null)
                 {
-                    return Redirect(model.ReturnUrl);
-                }
-                else
-                {
-                    return RedirectToAction(nameof(HomeController.Index), "Home");
+                    var handler = new JwtSecurityTokenHandler();
+                    var jsonToken = handler.ReadToken(result) as JwtSecurityToken;
+
+                    var claims = jsonToken.Claims;
+
+                    var identity = new ClaimsIdentity(claims, CookieAuthenticationDefaults.AuthenticationScheme);
+
+                    var principal = new ClaimsPrincipal(identity);
+
+                    await HttpContext.SignInAsync(CookieAuthenticationDefaults.AuthenticationScheme, principal).ConfigureAwait(false);
+
+                    if (Url.IsLocalUrl(model.ReturnUrl))
+                    {
+                        return Redirect(model.ReturnUrl);
+                    }
+                    else
+                    {
+                        return RedirectToAction(nameof(HomeController.Index), "Home");
+                    }
                 }
             }
 

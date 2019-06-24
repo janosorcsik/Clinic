@@ -6,7 +6,7 @@ using System.Threading;
 using System.Threading.Tasks;
 using Clinic.Core.Constants;
 using Clinic.DB.Entitities;
-using Clinic.DB.Entitities.EntityConfigurations;
+using Clinic.DB.Helpers;
 using Microsoft.AspNetCore.Http;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Diagnostics;
@@ -27,6 +27,11 @@ namespace Clinic.DB
         public virtual DbSet<TreatmentRoom> TreatmentRooms { get; set; }
         #endregion
 
+        public ClinicContext(DbContextOptions<ClinicContext> options)
+            : base(options)
+        {
+        }
+
         public ClinicContext(DbContextOptions<ClinicContext> options, IHttpContextAccessor httpContext)
             : base(options) => _httpContext = httpContext;
 
@@ -34,36 +39,11 @@ namespace Clinic.DB
         {
             base.OnModelCreating(modelBuilder);
 
-            #region Entity configurations
-            modelBuilder.ApplyConfiguration(new AuditConfiguration());
-            modelBuilder.ApplyConfiguration(new HealthCenterConfiguration());
-            modelBuilder.ApplyConfiguration(new UserConfiguration());
-            modelBuilder.ApplyConfiguration(new TherapistConfiguration());
-            modelBuilder.ApplyConfiguration(new PatientConfiguration());
-            modelBuilder.ApplyConfiguration(new RoleConfiguration());
-            modelBuilder.ApplyConfiguration(new TreatmentRoomConfiguration());
-            #endregion
+            modelBuilder.ApplyConfigurationsFromAssembly(typeof(ClinicContext).Assembly);
 
-            #region Add IsDeleted flag
-            foreach (var entityType in modelBuilder.Model.GetEntityTypes())
-            {
-                if (entityType.ClrType != typeof(Audit))
-                {
-                    entityType.GetOrAddProperty(ShadowProperty.IsDeleted, typeof(bool));
+            modelBuilder.AddIsDeletedFlag();
 
-                    var parameter = Expression.Parameter(entityType.ClrType);
-
-                    var propertyMethodInfo = typeof(EF).GetMethod("Property").MakeGenericMethod(typeof(bool));
-                    var isDeletedProperty = Expression.Call(propertyMethodInfo, parameter, Expression.Constant(ShadowProperty.IsDeleted));
-
-                    var compareExpression = Expression.MakeBinary(ExpressionType.Equal, isDeletedProperty, Expression.Constant(false));
-
-                    var lambda = Expression.Lambda(compareExpression, parameter);
-
-                    modelBuilder.Entity(entityType.ClrType).HasQueryFilter(lambda);
-                }
-            }
-            #endregion
+            modelBuilder.Seed();
         }
 
         protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)

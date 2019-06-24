@@ -10,6 +10,7 @@ using Microsoft.AspNetCore.Mvc.Authorization;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
+using NSwag;
 
 namespace Clinic.Api
 {
@@ -41,7 +42,8 @@ namespace Clinic.Api
 
             app.UseAuthentication();
 
-            app.ConfigureSwagger();
+            app.UseOpenApi();
+            app.UseSwaggerUi3();
 
             app.UseHttpsRedirection();
 
@@ -54,7 +56,20 @@ namespace Clinic.Api
 
             services.ConfigureAuthorization(Configuration);
 
-            services.ConfigureSwagger();
+            services.AddSwaggerDocument(config =>
+            {
+                config.PostProcess = document =>
+                {
+                    document.Info.Title = "Clinic API";
+                    document.SecurityDefinitions.Add("oauth2", new OpenApiSecurityScheme
+                    {
+                        Description = "Standard Authorization header using the Bearer scheme. Example: \"bearer {token}\"",
+                        In = OpenApiSecurityApiKeyLocation.Header,
+                        Type = OpenApiSecuritySchemeType.ApiKey,
+                        Name = "Authorization"
+                    });
+                };
+            });
 
             services.AddDbContext<ClinicContext>(options => options.UseSqlServer(Configuration.GetConnectionString("ClinicConnection")));
 

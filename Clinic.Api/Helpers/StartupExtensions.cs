@@ -7,12 +7,9 @@ using Clinic.Core.Enums;
 using Clinic.DAL.UnitOfWork;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Authorization;
-using Microsoft.AspNetCore.Builder;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.IdentityModel.Tokens;
-using Swashbuckle.AspNetCore.Filters;
-using Swashbuckle.AspNetCore.Swagger;
 
 namespace Clinic.Api.Helpers
 {
@@ -48,31 +45,10 @@ namespace Clinic.Api.Helpers
             services.AddAuthorization(AddPolicies);
         }
 
-        public static void ConfigureSwagger(this IServiceCollection services) => services.AddSwaggerGen(options =>
-        {
-            options.SwaggerDoc("v1", new Info { Title = "Clinic Api", Version = "v1" });
-
-            options.AddSecurityDefinition("oauth2", new ApiKeyScheme
-            {
-                Description = "Standard Authorization header using the Bearer scheme. Example: \"bearer {token}\"",
-                In = "header",
-                Name = "Authorization",
-                Type = "apiKey"
-            });
-
-            options.OperationFilter<SecurityRequirementsOperationFilter>();
-        });
-
         public static void ConfigureDI(this IServiceCollection services)
         {
             services.AddScoped<IUnitOfWorkFactory, UnitOfWorkFactory>();
             services.AddScoped<IUserService, UserService>();
-        }
-
-        public static void ConfigureSwagger(this IApplicationBuilder app)
-        {
-            app.UseSwagger();
-            app.UseSwaggerUI(options => options.SwaggerEndpoint("/swagger/v1/swagger.json", "Clinic API"));
         }
 
         public static void AddPolicies(this AuthorizationOptions options)
