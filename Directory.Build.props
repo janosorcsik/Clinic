@@ -6,6 +6,8 @@
     <LangVersion>latest</LangVersion>
     <Company>I-Soft.hu Kft.</Company>
     <Product>Clinic</Product>
+    <Authors>$(Company)</Authors>
+    <Copyright>Copyright © $(Company) $([System.DateTime]::Now.Year)</Copyright>
     <CodeAnalysisRuleSet>..\Clinic.ruleset</CodeAnalysisRuleSet>
   </PropertyGroup>
   <ItemGroup>

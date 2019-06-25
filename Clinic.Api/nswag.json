@@ -1,0 +1,37 @@
+﻿{
+  "runtime": "NetCore22",
+  "defaultVariables": "Configuration=Debug",
+  "documentGenerator": {
+    "webApiToOpenApi": {
+      "assemblyPaths": [
+        "../Clinic.Api/bin/$(Configuration)/netcoreapp2.2/Clinic.Api.dll"
+      ],
+      "isAspNetCore": true
+    }
+  },
+  "codeGenerators": {
+    "openApiToCSharpClient": {
+      "generateClientInterfaces": true,
+      "injectHttpClient": true,
+      "disposeHttpClient": false,
+      "exceptionClass": "ClinicApiException",
+      "generateContractsOutput": true,
+      "contractsNamespace": "Clinic.Web.ApiClient.Interfaces",
+      "contractsOutputFilePath": "../Clinic.Web/ApiClient/Interfaces/IApiClient.cs",
+      "generateJsonMethods": false,
+      "responseArrayType": "System.Collections.Generic.ICollection",
+      "responseDictionaryType": "System.Collections.Generic.IDictionary",
+      "responseClass": "ApiResponse",
+      "namespace": "Clinic.Web.ApiClient",
+      "arrayType": "System.Collections.Generic.ICollection",
+      "arrayInstanceType": "System.Collections.ObjectModel.Collection",
+      "dictionaryType": "System.Collections.Generic.IDictionary",
+      "dictionaryInstanceType": "System.Collections.Generic.Dictionary",
+      "arrayBaseType": "System.Collections.ObjectModel.Collection",
+      "classStyle": "Poco",
+      "generateDataAnnotations": false,
+      "serviceHost": "http://localhost:63245/",
+      "output": "../Clinic.web/ApiClient/ApiClient.cs"
+    }
+  }
+}

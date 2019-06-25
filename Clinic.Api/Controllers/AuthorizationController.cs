@@ -8,7 +8,7 @@ using Microsoft.AspNetCore.Mvc;
 namespace Clinic.Api.Controllers
 {
     [ApiController]
-    [Route("[controller]")]
+    [Route("api/auth")]
     public class AuthorizationController : ControllerBase
     {
         private readonly IUserService _userService;
@@ -16,7 +16,7 @@ namespace Clinic.Api.Controllers
         public AuthorizationController(IUserService userService) => _userService = userService;
 
         [AllowAnonymous]
-        [HttpPost("Login")]
+        [HttpPost("login")]
         [ProducesResponseType(typeof(string), StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status404NotFound)]
         [ProducesDefaultResponseType]

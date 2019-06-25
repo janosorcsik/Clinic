@@ -1,3 +1,5 @@
+using Clinic.Web.ApiClient;
+using Clinic.Web.ApiClient.Interfaces;
 using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Builder;
@@ -42,6 +44,8 @@ namespace Clinic.Web
                 x.AccessDeniedPath = new PathString("/Account/Login/");
             });
 
+            services.AddHttpClient<IAuthorizationClient, AuthorizationClient>();
+
             services.AddMvc(config =>
             {
                 var policy = new AuthorizationPolicyBuilder()
@@ -65,6 +69,7 @@ namespace Clinic.Web
             else
             {
                 app.UseExceptionHandler("/Home/Error");
+                app.UseHsts();
             }
 
             app.UseStaticFiles();

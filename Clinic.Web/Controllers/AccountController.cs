@@ -1,7 +1,7 @@
 using System.IdentityModel.Tokens.Jwt;
-using System.Net.Http;
 using System.Security.Claims;
 using System.Threading.Tasks;
+using Clinic.Web.ApiClient.Interfaces;
 using Clinic.Web.Models;
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Authentication.Cookies;
@@ -12,6 +12,13 @@ namespace Clinic.Web.Controllers
 {
     public class AccountController : Controller
     {
+        private readonly IAuthorizationClient _authorizationClient;
+
+        public AccountController(IAuthorizationClient authorizationClient)
+        {
+            _authorizationClient = authorizationClient;
+        }
+
         [HttpGet]
         [AllowAnonymous]
         public IActionResult Login(string returnUrl = "")
@@ -27,7 +34,7 @@ namespace Clinic.Web.Controllers
         {
             if (ModelState.IsValid)
             {
-                var result = await new AuthorizationClient(new HttpClient()).LoginAsync(new LoginModel
+                var result = await _authorizationClient.LoginAsync(new LoginModel
                 {
                     Password = model.Password,
                     Email = model.Email
@@ -36,7 +43,7 @@ namespace Clinic.Web.Controllers
                 if (result != null)
                 {
                     var handler = new JwtSecurityTokenHandler();
-                    var jsonToken = handler.ReadToken(result) as JwtSecurityToken;
+                    var jsonToken = handler.ReadJwtToken(result);
 
                     var claims = jsonToken.Claims;
 
