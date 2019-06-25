@@ -1,5 +1,7 @@
+using System.Net.Http;
 using Clinic.Web.ApiClient;
 using Clinic.Web.ApiClient.Interfaces;
+using Clinic.Web.Models;
 using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Builder;
@@ -9,15 +11,25 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Authorization;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Options;
 using Westwind.AspNetCore.LiveReload;
 
 namespace Clinic.Web
 {
     public class Startup
     {
-        public Startup(IConfiguration configuration) => Configuration = configuration;
-
         public IConfiguration Configuration { get; }
+
+        public Startup(IHostingEnvironment env)
+        {
+            var builder = new ConfigurationBuilder()
+                .SetBasePath(env.ContentRootPath)
+                .AddJsonFile("appsettings.json", optional: false, reloadOnChange: true)
+                .AddJsonFile($"appsettings.{env.EnvironmentName}.json", optional: true)
+                .AddEnvironmentVariables();
+
+            Configuration = builder.Build();
+        }
 
         // This method gets called by the runtime. Use this method to add services to the container.
         public void ConfigureServices(IServiceCollection services)
@@ -44,7 +56,20 @@ namespace Clinic.Web
                 x.AccessDeniedPath = new PathString("/Account/Login/");
             });
 
-            services.AddHttpClient<IAuthorizationClient, AuthorizationClient>();
+            services.AddHttpContextAccessor();
+
+            services.AddTransient<ClinicApiTokenDelegatingHandler>();
+
+            var appSettingsSection = Configuration.GetSection(nameof(AppConfig));
+            services.Configure<AppConfig>(appSettingsSection);
+
+            var appConfig = appSettingsSection.Get<AppConfig>();
+
+            var container = services.BuildServiceProvider();
+
+            services.AddHttpClient<IAuthorizationClient, AuthorizationClient>()
+                .AddHttpMessageHandler(() => container.GetService<ClinicApiTokenDelegatingHandler>())
+                .AddTypedClient(httpClient => BuildAuthorizationClient(httpClient, appConfig));
 
             services.AddMvc(config =>
             {
@@ -84,5 +109,7 @@ namespace Clinic.Web
                     template: "{controller=Home}/{action=Index}/{id?}");
             });
         }
+
+        private static IAuthorizationClient BuildAuthorizationClient(HttpClient httpClient, AppConfig appConfig) => new AuthorizationClient(httpClient) { BaseUrl = appConfig.ApiUrl };
     }
 }

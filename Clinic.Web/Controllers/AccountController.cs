@@ -1,6 +1,8 @@
 using System.IdentityModel.Tokens.Jwt;
+using System.Linq;
 using System.Security.Claims;
 using System.Threading.Tasks;
+using Clinic.Core.Constants;
 using Clinic.Web.ApiClient.Interfaces;
 using Clinic.Web.Models;
 using Microsoft.AspNetCore.Authentication;
@@ -14,10 +16,7 @@ namespace Clinic.Web.Controllers
     {
         private readonly IAuthorizationClient _authorizationClient;
 
-        public AccountController(IAuthorizationClient authorizationClient)
-        {
-            _authorizationClient = authorizationClient;
-        }
+        public AccountController(IAuthorizationClient authorizationClient) => _authorizationClient = authorizationClient;
 
         [HttpGet]
         [AllowAnonymous]
@@ -43,23 +42,31 @@ namespace Clinic.Web.Controllers
                 if (result != null)
                 {
                     var handler = new JwtSecurityTokenHandler();
-                    var jsonToken = handler.ReadJwtToken(result);
 
-                    var claims = jsonToken.Claims;
-
-                    var identity = new ClaimsIdentity(claims, CookieAuthenticationDefaults.AuthenticationScheme);
-
-                    var principal = new ClaimsPrincipal(identity);
-
-                    await HttpContext.SignInAsync(CookieAuthenticationDefaults.AuthenticationScheme, principal).ConfigureAwait(false);
-
-                    if (Url.IsLocalUrl(model.ReturnUrl))
+                    if (handler.CanReadToken(result))
                     {
-                        return Redirect(model.ReturnUrl);
-                    }
-                    else
-                    {
-                        return RedirectToAction(nameof(HomeController.Index), "Home");
+                        var jsonToken = handler.ReadJwtToken(result);
+
+                        var claims = jsonToken.Claims.ToList();
+
+                        var tokenClaim = new Claim(ClaimType.Token, result);
+
+                        claims.Add(tokenClaim);
+
+                        var identity = new ClaimsIdentity(claims, CookieAuthenticationDefaults.AuthenticationScheme);
+
+                        var principal = new ClaimsPrincipal(identity);
+
+                        await HttpContext.SignInAsync(CookieAuthenticationDefaults.AuthenticationScheme, principal).ConfigureAwait(false);
+
+                        if (Url.IsLocalUrl(model.ReturnUrl))
+                        {
+                            return Redirect(model.ReturnUrl);
+                        }
+                        else
+                        {
+                            return RedirectToAction(nameof(HomeController.Index), "Home");
+                        }
                     }
                 }
             }

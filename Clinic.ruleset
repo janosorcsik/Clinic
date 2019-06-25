@@ -117,4 +117,7 @@
     <Rule Id="SA1633" Action="None" />
     <Rule Id="SA1652" Action="None" />
   </Rules>
+   <Rules AnalyzerId="SecurityCodeScan" RuleNamespace="SecurityCodeScan">
+    <Rule Id="SCS0027" Action="None" />
+  </Rules>
 </RuleSet>

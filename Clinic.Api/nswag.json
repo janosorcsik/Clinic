@@ -1,4 +1,4 @@
-﻿{
+{
   "runtime": "NetCore22",
   "defaultVariables": "Configuration=Debug",
   "documentGenerator": {
@@ -17,11 +17,11 @@
       "exceptionClass": "ClinicApiException",
       "generateContractsOutput": true,
       "contractsNamespace": "Clinic.Web.ApiClient.Interfaces",
-      "contractsOutputFilePath": "../Clinic.Web/ApiClient/Interfaces/IApiClient.cs",
+      "contractsOutputFilePath": "../Clinic.Web/ApiClient/Interfaces/IClinicApiClient.cs",
       "generateJsonMethods": false,
       "responseArrayType": "System.Collections.Generic.ICollection",
       "responseDictionaryType": "System.Collections.Generic.IDictionary",
-      "responseClass": "ApiResponse",
+      "responseClass": "ClinicApiResponse",
       "namespace": "Clinic.Web.ApiClient",
       "arrayType": "System.Collections.Generic.ICollection",
       "arrayInstanceType": "System.Collections.ObjectModel.Collection",
@@ -31,7 +31,7 @@
       "classStyle": "Poco",
       "generateDataAnnotations": false,
       "serviceHost": "http://localhost:63245/",
-      "output": "../Clinic.web/ApiClient/ApiClient.cs"
+      "output": "../Clinic.web/ApiClient/ClinicApiClient.cs"
     }
   }
 }

@@ -17,12 +17,12 @@ namespace Clinic.Api.Helpers
     {
         public static void ConfigureAuthorization(this IServiceCollection services, IConfiguration configuration)
         {
-            var appSettingsSection = configuration.GetSection(nameof(AppConfig));
-            services.Configure<AppConfig>(appSettingsSection);
+            var appConfigSection = configuration.GetSection(nameof(AppConfig));
+            services.Configure<AppConfig>(appConfigSection);
 
-            var appconfig = appSettingsSection.Get<AppConfig>();
+            var appConfig = appConfigSection.Get<AppConfig>();
 
-            var key = Encoding.ASCII.GetBytes(appconfig.SecretCode);
+            var key = Encoding.ASCII.GetBytes(appConfig.SecretCode);
 
             services.AddAuthentication(x =>
             {

@@ -18,7 +18,7 @@ namespace Clinic.Api.Controllers
         [AllowAnonymous]
         [HttpPost("login")]
         [ProducesResponseType(typeof(string), StatusCodes.Status200OK)]
-        [ProducesResponseType(StatusCodes.Status404NotFound)]
+        [ProducesResponseType(StatusCodes.Status401Unauthorized)]
         [ProducesDefaultResponseType]
         public async Task<IActionResult> LoginAsync([FromBody]LoginModel login)
         {
@@ -29,7 +29,7 @@ namespace Clinic.Api.Controllers
                 return Ok(token);
             }
 
-            return NotFound();
+            return Unauthorized();
         }
     }
 }

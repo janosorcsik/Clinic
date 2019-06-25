@@ -93,7 +93,7 @@ namespace Clinic.Web.ApiClient
                             return objectResponse_.Object;
                         }
                         else
-                        if (status_ == "404") 
+                        if (status_ == "401") 
                         {
                             string responseText_ = ( response_.Content == null ) ? null : await response_.Content.ReadAsStringAsync().ConfigureAwait(false);
                             throw new ClinicApiException("A server side error occurred.", (int)response_.StatusCode, responseText_, headers_, null);
