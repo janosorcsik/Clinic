@@ -23,8 +23,8 @@ namespace Clinic.Api.Services
 
         public UserService(ClinicContext context, IUnitOfWorkFactory unitOfWorkFactory, IOptions<AppConfig> appConfig)
         {
-            _context = context;
-            _unitOfWorkFactory = unitOfWorkFactory;
+            _context = context ?? throw new ArgumentNullException(nameof(context));
+            _unitOfWorkFactory = unitOfWorkFactory ?? throw new ArgumentNullException(nameof(unitOfWorkFactory));
             _appConfig = appConfig.Value;
         }
 

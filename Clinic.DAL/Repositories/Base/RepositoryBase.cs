@@ -14,7 +14,7 @@ namespace Clinic.DAL.Repositories
 
         protected RepositoryBase(ClinicContext context) => Context = context;
 
-        public Task CreateAsync(T entity) => DbSet.AddAsync(entity);
+        public Task CreateAsync(T entity) => DbSet.AddAsync(entity).AsTask();
 
         public async Task DeleteAsync(long id)
         {

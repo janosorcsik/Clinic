@@ -1,3 +1,4 @@
+using System;
 using System.IdentityModel.Tokens.Jwt;
 using System.Linq;
 using System.Security.Claims;
@@ -16,7 +17,10 @@ namespace Clinic.Web.Controllers
     {
         private readonly IAuthorizationClient _authorizationClient;
 
-        public AccountController(IAuthorizationClient authorizationClient) => _authorizationClient = authorizationClient;
+        public AccountController(IAuthorizationClient authorizationClient)
+        {
+            _authorizationClient = authorizationClient ?? throw new ArgumentNullException(nameof(authorizationClient));
+        }
 
         [HttpGet]
         [AllowAnonymous]

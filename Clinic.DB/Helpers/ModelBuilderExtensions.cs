@@ -14,11 +14,12 @@ namespace Clinic.DB.Helpers
             {
                 if (entityType.ClrType != typeof(Audit))
                 {
-                    entityType.GetOrAddProperty(ShadowProperty.IsDeleted, typeof(bool));
+                    entityType.AddProperty(ShadowProperty.IsDeleted, typeof(bool));
 
                     var parameter = Expression.Parameter(entityType.ClrType);
 
                     var propertyMethodInfo = typeof(EF).GetMethod("Property").MakeGenericMethod(typeof(bool));
+
                     var isDeletedProperty = Expression.Call(propertyMethodInfo, parameter, Expression.Constant(ShadowProperty.IsDeleted));
 
                     var compareExpression = Expression.MakeBinary(ExpressionType.Equal, isDeletedProperty, Expression.Constant(false));

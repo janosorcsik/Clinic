@@ -1,4 +1,4 @@
-using System.Net.Http;
+using System;
 using Clinic.Web.ApiClient;
 using Clinic.Web.ApiClient.Interfaces;
 using Clinic.Web.Models;
@@ -11,7 +11,7 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Authorization;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
-using Microsoft.Extensions.Options;
+using Microsoft.Extensions.Hosting;
 using Westwind.AspNetCore.LiveReload;
 
 namespace Clinic.Web
@@ -20,7 +20,7 @@ namespace Clinic.Web
     {
         public IConfiguration Configuration { get; }
 
-        public Startup(IHostingEnvironment env)
+        public Startup(IWebHostEnvironment env)
         {
             var builder = new ConfigurationBuilder()
                 .SetBasePath(env.ContentRootPath)
@@ -65,13 +65,13 @@ namespace Clinic.Web
 
             var appConfig = appSettingsSection.Get<AppConfig>();
 
-            var container = services.BuildServiceProvider();
+            services.AddHttpClient<IAuthorizationClient, AuthorizationClient>(client =>
+            {
+                client.BaseAddress = new Uri(appConfig.ApiUrl);
+            })
+            .AddHttpMessageHandler<ClinicApiTokenDelegatingHandler>();
 
-            services.AddHttpClient<IAuthorizationClient, AuthorizationClient>()
-                .AddHttpMessageHandler(() => container.GetService<ClinicApiTokenDelegatingHandler>())
-                .AddTypedClient(httpClient => BuildAuthorizationClient(httpClient, appConfig));
-
-            services.AddMvc(config =>
+            services.AddControllersWithViews(config =>
             {
                 var policy = new AuthorizationPolicyBuilder()
                 .AddAuthenticationSchemes(CookieAuthenticationDefaults.AuthenticationScheme)
@@ -79,11 +79,11 @@ namespace Clinic.Web
                 .Build();
 
                 config.Filters.Add(new AuthorizeFilter(policy));
-            }).SetCompatibilityVersion(CompatibilityVersion.Version_2_2);
+            });
         }
 
         // This method gets called by the runtime. Use this method to configure the HTTP request pipeline.
-        public void Configure(IApplicationBuilder app, IHostingEnvironment env)
+        public void Configure(IApplicationBuilder app, IWebHostEnvironment env)
         {
             if (env.IsDevelopment())
             {
@@ -100,16 +100,18 @@ namespace Clinic.Web
             app.UseStaticFiles();
             app.UseCookiePolicy();
 
-            app.UseAuthentication();
+            app.UseRouting();
 
-            app.UseMvc(routes =>
+            app.UseAuthentication();
+            app.UseAuthorization();
+
+            app.UseEndpoints(endpoints =>
             {
-                routes.MapRoute(
+                endpoints.MapControllerRoute(
                     name: "default",
-                    template: "{controller=Home}/{action=Index}/{id?}");
+                    pattern: "{controller=Home}/{action=Index}/{id?}");
+                endpoints.MapControllers();
             });
         }
-
-        private static IAuthorizationClient BuildAuthorizationClient(HttpClient httpClient, AppConfig appConfig) => new AuthorizationClient(httpClient) { BaseUrl = appConfig.ApiUrl };
     }
 }

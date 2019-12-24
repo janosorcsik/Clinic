@@ -1,3 +1,4 @@
+using System;
 using System.Linq;
 using System.Net.Http;
 using System.Threading;
@@ -11,15 +12,18 @@ namespace Clinic.Web.ApiClient
     {
         private readonly IHttpContextAccessor _httpContext;
 
-        public ClinicApiTokenDelegatingHandler(IHttpContextAccessor httpContext) => _httpContext = httpContext;
+        public ClinicApiTokenDelegatingHandler(IHttpContextAccessor httpContext)
+        {
+            _httpContext = httpContext ?? throw new ArgumentNullException(nameof(httpContext));
+        }
 
-        protected override Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken)
+        protected override async Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken)
         {
             var token = _httpContext.HttpContext.User.Claims.FirstOrDefault(c => c.Type == ClaimType.Token)?.Value;
 
             request.Headers.Add("Authorization", $"Bearer {token}");
 
-            return base.SendAsync(request, cancellationToken);
+            return await base.SendAsync(request, cancellationToken).ConfigureAwait(false);
         }
     }
 }

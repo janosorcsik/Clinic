@@ -11,6 +11,7 @@ namespace Clinic.Api.Test.Helpers
     public class ContextFactory : IDisposable
     {
         private DbConnection _connection;
+        private ClinicContext _context;
 
         private DbContextOptions<ClinicContext> CreateOptions() => new DbContextOptionsBuilder<ClinicContext>()
                .UseSqlite(_connection).Options;
@@ -19,19 +20,15 @@ namespace Clinic.Api.Test.Helpers
         {
             var httpContext = Substitute.For<IHttpContextAccessor>();
 
-            if (_connection == null)
-            {
-                _connection = new SqliteConnection("DataSource=:memory:");
-                _connection.Open();
+            _connection = new SqliteConnection("DataSource=:memory:");
+            _connection.Open();
 
-                var options = CreateOptions();
-                using (var context = new ClinicContext(options, httpContext))
-                {
-                    context.Database.EnsureCreated();
-                }
-            }
+            var options = CreateOptions();
 
-            return new ClinicContext(CreateOptions(), httpContext);
+            _context = new ClinicContext(options, httpContext);
+            _context.Database.EnsureCreated();
+
+            return _context;
         }
 
         #region IDisposable
@@ -41,6 +38,10 @@ namespace Clinic.Api.Test.Helpers
         {
             if (!_disposed && disposing)
             {
+                _context.Database.EnsureDeleted();
+
+                _context.Dispose();
+
                 _connection?.Dispose();
             }
 

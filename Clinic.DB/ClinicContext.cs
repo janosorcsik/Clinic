@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Security.Claims;
@@ -32,7 +33,10 @@ namespace Clinic.DB
         }
 
         public ClinicContext(DbContextOptions<ClinicContext> options, IHttpContextAccessor httpContext)
-            : base(options) => _httpContext = httpContext;
+            : base(options)
+        {
+            _httpContext = httpContext ?? throw new ArgumentNullException(nameof(httpContext));
+        }
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
@@ -53,8 +57,7 @@ namespace Clinic.DB
 #if DEBUG
             optionsBuilder.ConfigureWarnings(warnings =>
             {
-                warnings.Throw(RelationalEventId.QueryClientEvaluationWarning);
-                warnings.Throw(RelationalEventId.QueryPossibleExceptionWithAggregateOperator);
+                warnings.Throw(RelationalEventId.QueryPossibleExceptionWithAggregateOperatorWarning);
                 warnings.Throw(RelationalEventId.QueryPossibleUnintendedUseOfEqualsWarning);
             });
 #endif
@@ -109,7 +112,7 @@ namespace Clinic.DB
                         break;
 
                     case EntityState.Deleted:
-                        entry.State = EntityState.Modified;
+                        entry.State = EntityState.Unchanged;
                         entry.CurrentValues[ShadowProperty.IsDeleted] = true;
                         break;
                 }
@@ -117,7 +120,7 @@ namespace Clinic.DB
                 var auditEntry = new AuditEntry
                 {
                     Entry = entry,
-                    Table = entry.Metadata.Relational().TableName,
+                    Table = entry.Metadata.GetTableName(),
                     User = user
                 };
 

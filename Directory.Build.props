@@ -11,12 +11,12 @@
     <CodeAnalysisRuleSet>..\Clinic.ruleset</CodeAnalysisRuleSet>
   </PropertyGroup>
   <ItemGroup>
-  <PackageReference Include="SecurityCodeScan" Version="3.2.0" PrivateAssets="all" />
-    <PackageReference Include="Roslynator.Analyzers" Version="2.1.0">
+  <PackageReference Include="SecurityCodeScan" Version="3.3.0" PrivateAssets="all" />
+    <PackageReference Include="Roslynator.Analyzers" Version="2.2.0">
       <PrivateAssets>all</PrivateAssets>
       <IncludeAssets>runtime; build; native; contentfiles; analyzers</IncludeAssets>
     </PackageReference>
-    <PackageReference Include="SonarAnalyzer.CSharp" Version="7.15.0.8572">
+    <PackageReference Include="SonarAnalyzer.CSharp" Version="8.1.0.13383">
       <PrivateAssets>all</PrivateAssets>
       <IncludeAssets>runtime; build; native; contentfiles; analyzers</IncludeAssets>
     </PackageReference>

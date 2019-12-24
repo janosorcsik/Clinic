@@ -9,7 +9,10 @@ namespace Clinic.DAL.UnitOfWork
     {
         private readonly ClinicContext _context;
 
-        public UnitOfWork(ClinicContext context) => _context = context;
+        public UnitOfWork(ClinicContext context)
+        {
+            _context = context ?? throw new ArgumentNullException(nameof(context));
+        }
 
         public async Task SaveAsync() => await _context.SaveChangesAsync().ConfigureAwait(false);
 

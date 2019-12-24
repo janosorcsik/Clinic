@@ -1,7 +1,7 @@
 using System.Collections.Generic;
+using System.Text.Json;
 using Clinic.DB.Entitities;
 using Microsoft.EntityFrameworkCore.ChangeTracking;
-using Newtonsoft.Json;
 
 namespace Clinic.DB
 {
@@ -22,8 +22,8 @@ namespace Clinic.DB
             Table = Table,
             User = User,
             Key = Key,
-            OldValues = OldValues.Count == 0 ? null : JsonConvert.SerializeObject(OldValues),
-            NewValues = NewValues.Count == 0 ? null : JsonConvert.SerializeObject(NewValues)
+            OldValues = OldValues.Count == 0 ? null : JsonSerializer.Serialize(OldValues),
+            NewValues = NewValues.Count == 0 ? null : JsonSerializer.Serialize(NewValues)
         };
     }
 }

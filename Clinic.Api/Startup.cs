@@ -10,6 +10,7 @@ using Microsoft.AspNetCore.Mvc.Authorization;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Hosting;
 using NSwag;
 
 namespace Clinic.Api
@@ -18,7 +19,7 @@ namespace Clinic.Api
     {
         public IConfiguration Configuration { get; }
 
-        public Startup(IHostingEnvironment env)
+        public Startup(IWebHostEnvironment env)
         {
             var builder = new ConfigurationBuilder()
                 .SetBasePath(env.ContentRootPath)
@@ -29,7 +30,7 @@ namespace Clinic.Api
             Configuration = builder.Build();
         }
 
-        public static void Configure(IApplicationBuilder app, IHostingEnvironment env)
+        public static void Configure(IApplicationBuilder app, IWebHostEnvironment env)
         {
             if (env.IsDevelopment())
             {
@@ -41,13 +42,17 @@ namespace Clinic.Api
             }
 
             app.UseAuthentication();
+            app.UseAuthorization();
 
             app.UseOpenApi();
             app.UseSwaggerUi3();
 
             app.UseHttpsRedirection();
 
-            app.UseMvc();
+            app.UseEndpoints(endpoints =>
+            {
+                endpoints.MapControllers();
+            });
         }
 
         public void ConfigureServices(IServiceCollection services)
@@ -75,7 +80,7 @@ namespace Clinic.Api
 
             services.ConfigureDI();
 
-            services.AddMvc(config =>
+            services.AddControllers(config =>
             {
                 var policy = new AuthorizationPolicyBuilder()
                 .AddAuthenticationSchemes(JwtBearerDefaults.AuthenticationScheme)
@@ -84,7 +89,7 @@ namespace Clinic.Api
 
                 config.Filters.Add(new AuthorizeFilter(policy));
                 config.Filters.Add(typeof(ClinicApiExceptionFilterAttribute));
-            }).SetCompatibilityVersion(CompatibilityVersion.Version_2_2);
+            });
         }
     }
 }

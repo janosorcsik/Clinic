@@ -1,3 +1,4 @@
+using System;
 using System.Threading.Tasks;
 using Clinic.Api.Models;
 using Clinic.Api.Services;
@@ -13,7 +14,10 @@ namespace Clinic.Api.Controllers
     {
         private readonly IUserService _userService;
 
-        public AuthorizationController(IUserService userService) => _userService = userService;
+        public AuthorizationController(IUserService userService)
+        {
+            _userService = userService ?? throw new ArgumentNullException(nameof(userService));
+        }
 
         [AllowAnonymous]
         [HttpPost("login")]

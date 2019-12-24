@@ -1,10 +1,10 @@
 {
-  "runtime": "NetCore22",
+  "runtime": "NetCore31",
   "defaultVariables": "Configuration=Debug",
   "documentGenerator": {
     "webApiToOpenApi": {
       "assemblyPaths": [
-        "../Clinic.Api/bin/$(Configuration)/netcoreapp2.2/Clinic.Api.dll"
+        "../Clinic.Api/bin/$(Configuration)/netcoreapp3.1/Clinic.Api.dll"
       ],
       "isAspNetCore": true
     }
